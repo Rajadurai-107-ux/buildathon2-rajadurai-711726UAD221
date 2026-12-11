@@ -48,6 +48,11 @@ def about():
 # @app.route("/stats")
 # def stats():
 #     return render_template("stats.html", ...)
+@app.route("/sign", methods=["POST"])
+def sign():
+    name = request.form.get("name")
+    message = request.form.get("message")
+    return f"Got it! {name} says: {message}"
 
 
 if __name__ == "__main__":
